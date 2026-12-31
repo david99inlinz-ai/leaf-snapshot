@@ -1,0 +1,13 @@
+diff --git a/.agents/skills/meditate/scripts/snapshot.sh b/.agents/skills/meditate/scripts/snapshot.sh
+--- a/.agents/skills/meditate/scripts/snapshot.sh
++++ b/.agents/skills/meditate/scripts/snapshot.sh
+@@ -6,4 +6,9 @@
+ dir="${1:?Usage: snapshot.sh <dir> <output-file>}"
+ output="${2:?Usage: snapshot.sh <dir> <output-file>}"
+ 
++if [ ! -d "$dir" ]; then
++  printf "%s\n" "Cannot snapshot a missing source directory" >&2
++  exit 1
++fi
++
+ : > "$output"
